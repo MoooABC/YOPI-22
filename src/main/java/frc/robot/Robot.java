@@ -4,13 +4,18 @@
 
 package frc.robot;
 
+import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import edu.wpi.first.units.Units;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import frc.robot.subsystems.Swerve;
 
 public class Robot extends TimedRobot {
 
-    public Robot() {
+    private final Swerve swerve;
 
+    public Robot() {
+        this.swerve = Swerve.getInstance();
     }
 
     @Override
@@ -30,7 +35,11 @@ public class Robot extends TimedRobot {
 
     @Override
     public void autonomousInit() {
-
+        swerve.getDrive().drive(new ChassisSpeeds(
+                Units.MetersPerSecond.of(2),
+                Units.MetersPerSecond.of(0),
+                Units.DegreesPerSecond.of(20))
+        );
     }
 
     @Override
